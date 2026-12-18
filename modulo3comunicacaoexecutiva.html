@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 3 · Comunicação executiva · Liderium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<!--
+  Módulo 3 · Comunicação executiva (Mentoria Liderium)
+  Fonte do conteúdo: "Cópia de Meu Método" (Google Slides), bloco "Comunicação executiva", palavra por palavra.
+  Telas de moldura (não estão no Método): capa e "De onde viemos" (ponte do Módulo 2, com frases da aula 2.1).
+  Identidade: escritorio/marca/IDENTIDADE-VISUAL.md (tokens do §7).
+  Uso: clique (ou → / espaço) revela o próximo item; ← desfaz o último item; sem itens, troca de tela.
+  Para dividir em aulas: cada tela é um <section class="slide">; cortar entre as telas marcadas "corte sugerido".
+-->
+<style>
+:root{
+  --navy:#0d1f35; --navy-d:#091520; --navy-l:#132b45;
+  --card:rgba(19,43,69,.66); --line:rgba(74,179,232,.2);
+  --blue:#4ab3e8; --hl:#1162cf;
+  --green:#25d366;
+  --text:#e4eaf0; --text-m:#a3b3c4; --text-d:#7d92a8; --white:#fff;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--navy);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+
+/* ── telas ── */
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:72px 8vw 110px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s ease .28s,visibility 0s}
+.slide.alt{background:var(--navy-l)}
+.slide.dark{background:var(--navy-d)}
+.inner{max-width:1080px;width:100%}
+
+/* ── fade no clique ── */
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+[data-step].on{opacity:1;transform:none}
+
+/* ── tipografia ── */
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.divider{width:50px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),rgba(74,179,232,0));margin:0 0 30px}
+h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;line-height:1.08;letter-spacing:-.015em;color:var(--white)}
+h2{font-size:clamp(30px,3.4vw,50px);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--white);max-width:980px}
+h2.sm{font-size:clamp(26px,2.6vw,38px)}
+.x{color:var(--blue)}
+.lead{font-size:clamp(19px,1.75vw,25px);font-weight:300;line-height:1.6;color:var(--text);max-width:900px}
+.sub{font-size:clamp(17px,1.4vw,21px);font-weight:300;line-height:1.6;color:var(--text-m);max-width:860px}
+.mt-s{margin-top:16px}.mt{margin-top:30px}.mt-l{margin-top:44px}
+
+/* ── capa ── */
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 20px;border-radius:var(--r-pill);margin-bottom:38px}
+.cover-sub{margin-top:26px;font-size:clamp(19px,1.8vw,25px);font-weight:300;color:var(--text-m)}
+.cover-author{margin-top:56px;font-size:17px;font-weight:600;color:var(--text-m)}
+.cover-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+
+/* ── lista ── */
+.list{list-style:none;display:flex;flex-direction:column;gap:20px;max-width:940px}
+.list li{display:flex;gap:18px;align-items:flex-start;font-size:clamp(18px,1.65vw,24px);font-weight:300;line-height:1.5;color:var(--text)}
+.list li::before{content:"✦";color:var(--blue);font-size:.8em;margin-top:.3em;flex-shrink:0}
+.list li strong{font-weight:600;color:var(--white)}
+
+/* ── texto em sequência (por que importa) ── */
+.flow{display:flex;flex-direction:column;gap:18px;max-width:960px}
+.flow p{font-size:clamp(18px,1.6vw,23px);font-weight:300;line-height:1.55;color:var(--text)}
+.flow p.turn{font-weight:600;color:var(--white)}
+.flow p.key{font-size:clamp(21px,2vw,29px);font-weight:700;color:var(--white);padding:22px 28px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r-lg);background:var(--card)}
+
+/* ── equação (ponte) ── */
+.eq{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;max-width:1000px}
+.eq-term{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 18px;text-align:center}
+.eq-term b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--white)}
+.eq-term span{display:block;margin-top:8px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.eq-term.main b{color:var(--blue)}
+.eq-term.focus{border-color:rgba(74,179,232,.55)}
+.eq-op{align-self:center;font-size:28px;font-weight:300;color:var(--blue)}
+
+/* ── 4 perguntas ── */
+.q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px}
+.q-num{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:12px}
+.q-title{font-size:clamp(19px,1.7vw,24px);font-weight:700;color:var(--white);line-height:1.25}
+.q-desc{margin-top:10px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.formula{margin-top:30px;max-width:1080px;padding:24px 30px;border-radius:var(--r-lg);border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.06);font-size:clamp(19px,1.8vw,26px);font-weight:600;line-height:1.45;color:var(--white)}
+.formula em{font-style:normal;color:var(--green)}
+
+/* ── comparação ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;max-width:1080px}
+.cmp-head{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:0 6px 10px}
+.cmp-head.weak{color:var(--text-d)}
+.cmp-head.strong{color:var(--blue)}
+.cmp-row{display:contents}
+.cell{padding:9px 16px;border-radius:var(--r-sm);font-size:clamp(14px,1.2vw,18px);font-weight:300;line-height:1.45}
+.cell.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18);color:var(--text-m)}
+.cell.strong{background:var(--card);border:1px solid var(--line);color:var(--text)}
+
+/* ── exemplos ── */
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1120px}
+.ex{border-radius:var(--r-lg);padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.ex.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18)}
+.ex.strong{background:var(--card);border:1px solid rgba(74,179,232,.4)}
+.ex-label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ex.weak .ex-label{color:var(--text-d)}
+.ex.strong .ex-label{color:var(--blue)}
+.quote{font-size:clamp(15px,1.3vw,19px);font-weight:300;line-height:1.55}
+.ex.weak .quote{color:var(--text-m)}
+.ex.strong .quote{color:var(--text)}
+.why{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.why div{font-size:clamp(14px,1.15vw,16px);font-weight:400;line-height:1.45}
+.ex.weak .why div{color:var(--text-d)}
+.ex.strong .why div{color:var(--text-m)}
+.why b{font-weight:600}
+.ex.strong .why b{color:var(--blue)}
+.domain{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:var(--blue);padding:4px 12px;border-radius:var(--r-pill);vertical-align:middle}
+
+/* ── cartões numerados ── */
+.n-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:960px}
+.n-card{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px}
+.n-card .n{font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.n-card .t{font-size:clamp(18px,1.6vw,23px);font-weight:600;color:var(--white);line-height:1.3}
+.note{margin-top:34px;font-size:clamp(16px,1.35vw,20px);font-weight:300;font-style:italic;color:var(--text-m)}
+
+/* ── tarefa ── */
+.task-box{max-width:960px;padding:28px 32px;border-radius:var(--r-lg);border:1px solid var(--line);border-left:3px solid var(--green);background:var(--card);font-size:clamp(21px,2vw,29px);font-weight:700;line-height:1.35;color:var(--white)}
+.check{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:960px}
+.check li{display:flex;gap:16px;align-items:baseline;font-size:clamp(17px,1.5vw,22px);font-weight:300;color:var(--text);line-height:1.45}
+.check li .box{width:20px;height:20px;border:2px solid var(--blue);border-radius:5px;flex-shrink:0;transform:translateY(3px)}
+.check li b{font-weight:700;color:var(--white)}
+.check li span.d{color:var(--text-m)}
+
+/* ── moldura fixa ── */
+#brand{position:fixed;left:36px;bottom:30px;font-size:14px;font-weight:600;color:var(--text-d);z-index:20;pointer-events:none}
+#nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;z-index:20}
+.nav-btn{width:44px;height:44px;border-radius:50%;background:var(--navy-d);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn svg{width:16px;height:16px}
+#counter{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--text-d);min-width:64px;text-align:center}
+
+@media (max-width:900px){
+  .q-grid{grid-template-columns:1fr 1fr}
+  .cmp,.ex-grid,.n-grid{grid-template-columns:1fr}
+  .slide{padding:56px 6vw 110px;overflow-y:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ 01 · CAPA ══ -->
+<section class="slide dark" data-title="Capa">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="badge">Módulo 3</div>
+    <h1>Comunicação <span class="x">executiva</span></h1>
+    <p class="cover-sub" data-step>Como falar de forma clara, objetiva e confiável no dia a dia</p>
+    <p class="cover-author" data-step>por @oyurygarcia</p>
+  </div>
+</section>
+
+<!-- ══ 02 · DE ONDE VIEMOS (moldura: ponte do Módulo 2, frases da aula 2.1) ══ -->
+<section class="slide" data-title="De onde viemos">
+  <div class="inner">
+    <div class="tag">De onde viemos</div>
+    <div class="divider"></div>
+    <h2>No Módulo 2 você viu que a moeda corporativa é o <span class="x">capital político</span></h2>
+    <div class="eq mt-l" data-step>
+      <div class="eq-term main"><b>Capital político</b><span>Moeda de troca</span></div>
+      <div class="eq-op">=</div>
+      <div class="eq-term"><b>Relacionamento</b><span>Confiança<br>Alianças</span></div>
+      <div class="eq-op">+</div>
+      <div class="eq-term focus"><b>Percepção</b><span>Performance<br>Narrativa<br>Navegabilidade</span></div>
+      <div class="eq-op">+</div>
+      <div class="eq-term"><b>Influência</b><span>Autoridade<br>Leitura de contexto</span></div>
+    </div>
+    <p class="lead mt" data-step>Neste módulo: como falar de forma clara, objetiva e confiável no dia a dia.</p>
+  </div>
+</section>
+
+<!-- ══ 03 · POR QUE ESSE MÓDULO É IMPORTANTE ══ -->
+<section class="slide" data-title="Por que importa">
+  <div class="inner">
+    <div class="tag">Por que esse módulo é importante?</div>
+    <div class="divider"></div>
+    <div class="flow">
+      <p data-step>Porque é muito comum focarmos naquilo que é importante <strong>para nós</strong> quando falamos.</p>
+      <p data-step>O esforço que fizemos, o nível de detalhe que dominamos, a complexidade dos problemas que resolvemos, as variáveis que tivemos que administrar…</p>
+      <p data-step>E então entramos em uma reunião com nosso líder ou stakeholder e começamos a explicar tudo… detalhe por detalhe, cada situação, justificando e esmiuçando tudo…</p>
+      <p class="turn" data-step>E é justamente aí onde mora o erro.</p>
+      <p data-step>Quando você estrutura a mensagem desse jeito você está focando na sua necessidade de expor e falar…</p>
+      <p class="key" data-step>E na verdade o seu foco deveria ser na <span class="x">necessidade de informação do outro</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 · AS 4 PERGUNTAS INVISÍVEIS ══ -->
+<section class="slide alt" data-title="4 perguntas invisíveis">
+  <div class="inner">
+    <div class="tag">Comunicação executiva</div>
+    <div class="divider"></div>
+    <h2>Comunicação executiva se trata de responder bem <span class="x">04 perguntas invisíveis</span> que todo decisor tem</h2>
+    <div class="q-grid mt-l">
+      <div class="q-card" data-step><div class="q-num">01</div><div class="q-title">Qual o contexto?</div><div class="q-desc">O que está acontecendo? O que mudou?</div></div>
+      <div class="q-card" data-step><div class="q-num">02</div><div class="q-title">Qual o impacto?</div><div class="q-desc">Por que isso importa?</div></div>
+      <div class="q-card" data-step><div class="q-num">03</div><div class="q-title">Qual a solução?</div><div class="q-desc">O que você propõe?</div></div>
+      <div class="q-card" data-step><div class="q-num">04</div><div class="q-title">Qual o caminho?</div><div class="q-desc">O que você vai fazer, o que você precisa, o que posso esperar?</div></div>
+    </div>
+    <div class="formula" data-step>“Hoje estamos vendo <em>X</em>, isso impacta <em>Y</em>, minha proposta é <em>Z</em> e o próximo passo é <em>W</em>.”</div>
+  </div>
+</section>
+
+<!-- corte sugerido -->
+
+<!-- ══ 05 · GENÉRICA x EXECUTIVA ══ -->
+<section class="slide" data-title="Genérica x executiva">
+  <div class="inner">
+    <div class="tag">Comparação</div>
+    <h2 class="sm">Comunicação genérica de baixo impacto vs <span class="x">comunicação executiva</span></h2>
+    <div class="cmp mt">
+      <div class="cmp-head weak">Comunicação genérica de baixo impacto</div>
+      <div class="cmp-head strong">Comunicação executiva</div>
+      <div class="cell weak" data-step>Excesso de detalhes do problema, pouco detalhamento da solução</div>
+      <div class="cell strong" data-step>Foco no problema macro, mais contexto e energia direcionada para a solução</div>
+      <div class="cell weak" data-step>Avalia o problema/operação/indicador como um fator isolado</div>
+      <div class="cell strong" data-step>Avalia o problema dentro de um contexto</div>
+      <div class="cell weak" data-step>Discurso tende a ser mais emocional</div>
+      <div class="cell strong" data-step>Discurso racional e objetivo</div>
+      <div class="cell weak" data-step>Não passa segurança</div>
+      <div class="cell strong" data-step>Sempre passa segurança em relação ao que vai ser feito</div>
+      <div class="cell weak" data-step>Não assume a responsabilidade (o problema é do outro, da falha de comunicação, do vizinho… nunca dele)</div>
+      <div class="cell strong" data-step>Assume a responsabilidade com tranquilidade pois quem é responsável resolve</div>
+      <div class="cell weak" data-step>Genérico demais</div>
+      <div class="cell strong" data-step>Específico, seja em números ou avaliação de cenário</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 · EXEMPLO · PESSOAS ══ -->
+<section class="slide" data-title="Exemplo: pessoas">
+  <div class="inner">
+    <div class="tag">Na prática</div>
+    <h2>Genérica vs <span class="x">executiva</span><span class="domain">Pessoas</span></h2>
+    <div class="ex-grid mt">
+      <div class="ex weak" data-step>
+        <div class="ex-label">Comunicação genérica de baixo impacto</div>
+        <div class="quote">“O resultado da pesquisa de engajamento foi ruim pois temos uma pessoa maçã podre que acaba contaminando todo o ambiente, tenho continuamente passado feedback pra ela e falado com o time também para não se deixar atingir. Mas está no radar e vamos melhorar para a próxima.”</div>
+        <div class="why" data-step>
+          <div>Adjetivos excessivos (“ruim”, “maçã podre”)</div>
+          <div>Foco no que foi feito (“tenho passado feedback”)</div>
+          <div>Genérico (“mas está no radar”)</div>
+        </div>
+      </div>
+      <div class="ex strong" data-step>
+        <div class="ex-label">Comunicação executiva</div>
+        <div class="quote">“Tivemos uma queda de 3pp no resultado de engajamento em relação à última pesquisa. No geral, a equipe segue engajada, mas alguns detratores específicos impactaram o resultado. Estou avaliando, junto com o RH, ações direcionadas para esses casos e já revisamos o calendário de iniciativas de engajamento do ano, com isso voltamos à meta. A expectativa é reverter esse cenário já na próxima pesquisa.”</div>
+        <div class="why" data-step>
+          <div><b>Contexto</b> · queda no engajamento</div>
+          <div><b>Impacto</b> · 3pp + detratores</div>
+          <div><b>Solução + caminho</b> · RH + calendário de ações</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 · EXEMPLO · PROCESSOS ══ -->
+<section class="slide" data-title="Exemplo: processos">
+  <div class="inner">
+    <div class="tag">Na prática</div>
+    <h2>Operacional vs <span class="x">executiva</span><span class="domain">Processos</span></h2>
+    <div class="ex-grid mt">
+      <div class="ex weak" data-step>
+        <div class="ex-label">Comunicação operacional</div>
+        <div class="quote">“Realmente o processo não está funcionando direito, cada um faz do jeito que quer… o time fala que pra eles funciona mas já avisei eles que não pode ser assim, vou alinhar novamente.”</div>
+        <div class="why" data-step>
+          <div>Depreciativo e informal (“cada um faz do jeito que quer”)</div>
+          <div>Detalhes genéricos (“o time fala” + “já avisei eles”)</div>
+          <div>Solução genérica e de baixo impacto (“vou alinhar novamente”)</div>
+        </div>
+      </div>
+      <div class="ex strong" data-step>
+        <div class="ex-label">Comunicação executiva</div>
+        <div class="quote">“Realmente o processo está desalinhado e essa com certeza é uma oportunidade de qualidade na nossa operação. Nos últimos meses focamos em melhorar o outro processo X e conseguimos reduzir o impacto financeiro, mas certamente precisamos focar nisso agora. Vou entender no detalhe todas as nuances e montar o plano de ação, compartilho contigo assim que tiver todos os detalhes!”</div>
+        <div class="why" data-step>
+          <div><b>Contexto</b> · “nos últimos meses focamos…”</div>
+          <div><b>Impacto</b> · redução de impacto financeiro + oportunidade de qualidade</div>
+          <div><b>Solução + caminho</b> · entender nuances + montar plano + apresentar detalhes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 · EXEMPLO · RESULTADOS ══ -->
+<section class="slide" data-title="Exemplo: resultados">
+  <div class="inner">
+    <div class="tag">Na prática</div>
+    <h2>Operacional vs <span class="x">executiva</span><span class="domain">Resultados</span></h2>
+    <div class="ex-grid mt">
+      <div class="ex weak" data-step>
+        <div class="ex-label">Comunicação operacional</div>
+        <div class="quote">“Não alcançamos a meta, mas melhoramos bem em relação ao resultado passado. Continuaremos focados e com certeza vamos atingir a meta!”</div>
+        <div class="why" data-step>
+          <div>Foco no negativo (“não alcançamos a meta”)</div>
+          <div>Genérico (“melhoramos” + “continuaremos focados” + “vamos atingir a meta”)</div>
+        </div>
+      </div>
+      <div class="ex strong" data-step>
+        <div class="ex-label">Comunicação executiva</div>
+        <div class="quote">“Tivemos uma melhora relevante nos resultados em relação à última reunião, impulsionada pelas ações A, B e C e chegamos em 90% da meta. Entramos agora na próxima fase da execução e a projeção é que, em X semanas, já estejamos novamente dentro do target.”</div>
+        <div class="why" data-step>
+          <div><b>Contexto</b> · melhora relevante + ações</div>
+          <div><b>Impacto</b> · 90% da meta</div>
+          <div><b>Solução</b> · próxima fase de execução</div>
+          <div><b>Caminho</b> · X semanas executando estaremos no target</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- corte sugerido -->
+
+<!-- ══ 09 · ONDE USAR ══ -->
+<section class="slide alt" data-title="Onde usar">
+  <div class="inner">
+    <div class="tag">Aplicação</div>
+    <div class="divider"></div>
+    <h2>Onde usar isso <span class="x">na prática</span>?</h2>
+    <div class="n-grid mt-l">
+      <div class="n-card" data-step><span class="n">01</span><span class="t">1:1s com decisores e líderes</span></div>
+      <div class="n-card" data-step><span class="n">02</span><span class="t">Reuniões de apresentação de resultado</span></div>
+      <div class="n-card" data-step><span class="n">03</span><span class="t">Reuniões com stakeholders</span></div>
+      <div class="n-card" data-step><span class="n">04</span><span class="t">Alinhamentos difíceis</span></div>
+    </div>
+    <p class="note" data-step>O material e os exemplos servem como apoio, faça do seu jeito.</p>
+  </div>
+</section>
+
+<!-- ══ 10 · ERROS COMUNS ══ -->
+<section class="slide" data-title="Erros comuns">
+  <div class="inner">
+    <div class="tag">Cuidado</div>
+    <div class="divider"></div>
+    <h2>Atenção aos <span class="x">erros comuns</span></h2>
+    <ul class="list mt-l">
+      <li data-step>Parecer defensivo</li>
+      <li data-step>Parecer frio demais</li>
+      <li data-step>Exagerar (nos dados, no otimismo, no plano de ação)</li>
+      <li data-step>Parecer mecânico/falta de naturalidade</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ 11 · CHECKLIST ══ -->
+<section class="slide alt" data-title="Checklist">
+  <div class="inner">
+    <div class="tag">Checklist da sua comunicação para reuniões</div>
+    <div class="divider"></div>
+    <h2>Responda bem as <span class="x">04 perguntas invisíveis</span> que todo decisor tem</h2>
+    <ul class="check mt">
+      <li data-step><span class="box"></span><b>Qual o contexto?</b> <span class="d">O que está acontecendo? O que mudou?</span></li>
+      <li data-step><span class="box"></span><b>Qual o impacto?</b> <span class="d">Por que isso importa?</span></li>
+      <li data-step><span class="box"></span><b>Qual a solução?</b> <span class="d">O que você propõe?</span></li>
+      <li data-step><span class="box"></span><b>Qual o caminho?</b> <span class="d">O que você vai fazer, o que você precisa, o que posso esperar?</span></li>
+    </ul>
+    <div class="formula" data-step>“Hoje estamos vendo <em>X</em>, isso impacta <em>Y</em>, minha proposta é <em>Z</em> e o próximo passo é <em>W</em>.”</div>
+  </div>
+</section>
+
+<!-- ══ 12 · TAREFA ══ -->
+<section class="slide dark" data-title="Tarefa">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa do módulo</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Monte um texto ou discurso a partir de algum indicador real seu</div>
+    <p class="sub mt" data-step>Use o checklist: contexto, impacto, solução e caminho.</p>
+  </div>
+</section>
+
+<div id="brand">@oyurygarcia</div>
+<div id="nav">
+  <button class="nav-btn" id="prev" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <span id="counter">01 / 12</span>
+  <button class="nav-btn" id="next" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const steps=slides.map(s=>[...s.querySelectorAll('[data-step]')]);
+const counter=document.getElementById('counter');
+let cur=0;
+const pad=n=>String(n).padStart(2,'0');
+function show(i,allOn){
+  slides[cur].classList.remove('active');
+  cur=i;
+  steps[cur].forEach(el=>el.classList.toggle('on',!!allOn));
+  slides[cur].classList.add('active');
+  counter.textContent=pad(cur+1)+' / '+pad(slides.length);
+  history.replaceState(null,'','#'+(cur+1));
+}
+function next(){
+  const n=steps[cur].find(e=>!e.classList.contains('on'));
+  if(n){n.classList.add('on');}
+  else if(cur<slides.length-1){show(cur+1,false);return;}
+}
+function prev(){
+  const on=steps[cur].filter(e=>e.classList.contains('on'));
+  if(on.length){on[on.length-1].classList.remove('on');}
+  else if(cur>0){show(cur-1,true);}
+}
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();next();});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();prev();});
+document.addEventListener('click',next);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+});
+const start=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),slides.length)-1;
+slides[0].classList.add('active');
+show(start,false);
+</script>
+</body>
+</html>

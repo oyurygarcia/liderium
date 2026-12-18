@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 5 · Parte 2 · Narrativa pessoal · Liderium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<!--
+  Módulo 5 · Construção de narrativa, partes 1 e 2 (Mentoria Liderium)
+  Fonte do conteúdo: "Meu Método" (Google Slides), bloco "Construção de narrativa", palavra por palavra.
+  Telas de moldura (não estão no Método): capa e "De onde viemos" (ponte do Módulo 4, com frases do recap do Módulo 6).
+  Identidade: escritorio/marca/IDENTIDADE-VISUAL.md (tokens do §7).
+  Uso: clique (ou → / espaço) revela o próximo item; ← desfaz o último item; sem itens, troca de tela.
+  Para dividir em aulas: cada tela é um <section class="slide">; cortar entre as telas marcadas "corte sugerido".
+-->
+<style>
+:root{
+  --navy:#0d1f35; --navy-d:#091520; --navy-l:#132b45;
+  --card:rgba(19,43,69,.66); --line:rgba(74,179,232,.2);
+  --blue:#4ab3e8; --hl:#1162cf;
+  --green:#25d366;
+  --text:#e4eaf0; --text-m:#a3b3c4; --text-d:#7d92a8; --white:#fff;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--navy);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+
+/* ── telas ── */
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:72px 8vw 110px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s ease .28s,visibility 0s}
+.slide.alt{background:var(--navy-l)}
+.slide.dark{background:var(--navy-d)}
+.inner{max-width:1080px;width:100%}
+
+/* ── fade no clique ── */
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+[data-step].on{opacity:1;transform:none}
+
+/* ── tipografia ── */
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.divider{width:50px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),rgba(74,179,232,0));margin:0 0 30px}
+h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;line-height:1.08;letter-spacing:-.015em;color:var(--white)}
+h2{font-size:clamp(30px,3.4vw,50px);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--white);max-width:980px}
+h2.sm{font-size:clamp(26px,2.6vw,38px)}
+.x{color:var(--blue)}
+.lead{font-size:clamp(19px,1.75vw,25px);font-weight:300;line-height:1.6;color:var(--text);max-width:900px}
+.sub{font-size:clamp(17px,1.4vw,21px);font-weight:300;line-height:1.6;color:var(--text-m);max-width:860px}
+.mt-s{margin-top:16px}.mt{margin-top:30px}.mt-l{margin-top:44px}
+
+/* ── capa ── */
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 20px;border-radius:var(--r-pill);margin-bottom:38px}
+.cover-sub{margin-top:26px;font-size:clamp(19px,1.8vw,25px);font-weight:300;color:var(--text-m)}
+.cover-author{margin-top:56px;font-size:17px;font-weight:600;color:var(--text-m)}
+.cover-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+
+/* ── lista ── */
+.list{list-style:none;display:flex;flex-direction:column;gap:20px;max-width:940px}
+.list li{display:flex;gap:18px;align-items:flex-start;font-size:clamp(18px,1.65vw,24px);font-weight:300;line-height:1.5;color:var(--text)}
+.list li::before{content:"✦";color:var(--blue);font-size:.8em;margin-top:.3em;flex-shrink:0}
+.list li strong{font-weight:600;color:var(--white)}
+
+/* ── texto em sequência (por que importa) ── */
+.flow{display:flex;flex-direction:column;gap:18px;max-width:960px}
+.flow p{font-size:clamp(18px,1.6vw,23px);font-weight:300;line-height:1.55;color:var(--text)}
+.flow p.turn{font-weight:600;color:var(--white)}
+.flow p.key{font-size:clamp(21px,2vw,29px);font-weight:700;color:var(--white);padding:22px 28px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r-lg);background:var(--card)}
+
+/* ── equação (ponte) ── */
+.eq{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;max-width:1000px}
+.eq-term{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 18px;text-align:center}
+.eq-term b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--white)}
+.eq-term span{display:block;margin-top:8px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.eq-term.main b{color:var(--blue)}
+.eq-term.focus{border-color:rgba(74,179,232,.55)}
+.eq-op{align-self:center;font-size:28px;font-weight:300;color:var(--blue)}
+
+/* ── 4 perguntas ── */
+.q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px}
+.q-num{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:12px}
+.q-title{font-size:clamp(19px,1.7vw,24px);font-weight:700;color:var(--white);line-height:1.25}
+.q-desc{margin-top:10px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.formula{margin-top:30px;max-width:1080px;padding:24px 30px;border-radius:var(--r-lg);border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.06);font-size:clamp(19px,1.8vw,26px);font-weight:600;line-height:1.45;color:var(--white)}
+.formula em{font-style:normal;color:var(--green)}
+
+/* ── comparação ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;max-width:1080px}
+.cmp-head{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:0 6px 10px}
+.cmp-head.weak{color:var(--text-d)}
+.cmp-head.strong{color:var(--blue)}
+.cmp-row{display:contents}
+.cell{padding:9px 16px;border-radius:var(--r-sm);font-size:clamp(14px,1.2vw,18px);font-weight:300;line-height:1.45}
+.cell.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18);color:var(--text-m)}
+.cell.strong{background:var(--card);border:1px solid var(--line);color:var(--text)}
+
+/* ── exemplos ── */
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1120px}
+.ex{border-radius:var(--r-lg);padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.ex.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18)}
+.ex.strong{background:var(--card);border:1px solid rgba(74,179,232,.4)}
+.ex-label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ex.weak .ex-label{color:var(--text-d)}
+.ex.strong .ex-label{color:var(--blue)}
+.quote{font-size:clamp(15px,1.3vw,19px);font-weight:300;line-height:1.55}
+.ex.weak .quote{color:var(--text-m)}
+.ex.strong .quote{color:var(--text)}
+.why{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.why div{font-size:clamp(14px,1.15vw,16px);font-weight:400;line-height:1.45}
+.ex.weak .why div{color:var(--text-d)}
+.ex.strong .why div{color:var(--text-m)}
+.why b{font-weight:600}
+.ex.strong .why b{color:var(--blue)}
+.domain{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:var(--blue);padding:4px 12px;border-radius:var(--r-pill);vertical-align:middle}
+
+/* ── cartões numerados ── */
+.n-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:960px}
+.n-card{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px}
+.n-card .n{font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.n-card .t{font-size:clamp(18px,1.6vw,23px);font-weight:600;color:var(--white);line-height:1.3}
+.note{margin-top:34px;font-size:clamp(16px,1.35vw,20px);font-weight:300;font-style:italic;color:var(--text-m)}
+
+/* ── tarefa ── */
+.task-box{max-width:960px;padding:28px 32px;border-radius:var(--r-lg);border:1px solid var(--line);border-left:3px solid var(--green);background:var(--card);font-size:clamp(21px,2vw,29px);font-weight:700;line-height:1.35;color:var(--white)}
+.check{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:960px}
+.check li{display:flex;gap:16px;align-items:baseline;font-size:clamp(17px,1.5vw,22px);font-weight:300;color:var(--text);line-height:1.45}
+.check li .box{width:20px;height:20px;border:2px solid var(--blue);border-radius:5px;flex-shrink:0;transform:translateY(3px)}
+.check li b{font-weight:700;color:var(--white)}
+.check li span.d{color:var(--text-m)}
+
+/* ── moldura fixa ── */
+#brand{position:fixed;left:36px;bottom:30px;font-size:14px;font-weight:600;color:var(--text-d);z-index:20;pointer-events:none}
+#nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;z-index:20}
+.nav-btn{width:44px;height:44px;border-radius:50%;background:var(--navy-d);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn svg{width:16px;height:16px}
+#counter{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--text-d);min-width:64px;text-align:center}
+
+@media (max-width:900px){
+  .q-grid{grid-template-columns:1fr 1fr}
+  .cmp,.ex-grid,.n-grid{grid-template-columns:1fr}
+  .slide{padding:56px 6vw 110px;overflow-y:auto}
+}
+
+/* ── Módulo 5: componentes novos (só tokens do :root) ── */
+.ex-label{font-size:14px}
+.mini{font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-d);line-height:1.45}
+.quote.lg{font-size:clamp(18px,1.6vw,23px)}
+.stack{display:flex;flex-direction:column;gap:12px;max-width:1080px}
+.el-row{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:baseline;padding:12px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md)}
+.el-n{font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--blue)}
+.el-t{font-size:clamp(15px,1.25vw,18px);font-weight:300;line-height:1.45;color:var(--text)}
+.el-t.fala{font-style:italic}
+.fala-box{max-width:1080px;padding:16px 24px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r-md);background:var(--card);font-size:clamp(16px,1.35vw,19px);font-weight:300;font-style:italic;line-height:1.5;color:var(--text)}
+.flow.sm p{font-size:clamp(16px,1.4vw,20px)}
+.flow.sm p.turn{font-weight:600}
+.avoid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;max-width:1080px}
+.avoid .cell{font-size:clamp(15px,1.3vw,18px)}
+.list.sm{gap:16px;max-width:1040px}
+.list.sm li{font-size:clamp(15px,1.3vw,18px)}
+.ex.tight{padding:18px 24px;gap:10px}
+.ex.tight .quote{font-size:clamp(15px,1.2vw,17px)}
+.ex.tight .why div{font-size:clamp(15px,1.2vw,17px)}
+#cuid .list{gap:16px}
+.ck2{gap:14px}
+.ck2 li{align-items:flex-start}
+.ck2 li div{display:flex;flex-direction:column;gap:2px}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px}
+.c-grid .q-desc,.a-grid .q-desc{font-size:clamp(15px,1.25vw,17px)}
+.a-grid{display:grid;gap:16px;max-width:1120px}
+.a-grid.a2{grid-template-columns:1fr 1fr}
+.a-grid.a3{grid-template-columns:repeat(3,1fr)}
+.arch-dom{margin-top:10px;font-size:14px;font-weight:600;line-height:1.45;color:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:12px;max-width:960px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:var(--r-pill);padding:10px 22px;font-size:clamp(16px,1.4vw,20px);color:var(--text)}
+.pills .pill{opacity:0;transform:translateY(16px)}
+.pills .pill.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ══ 24 · PARTE 2 ══ -->
+<section class="slide dark" data-title="Capa">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="badge">Módulo 5 · Parte 2</div>
+    <h1>Construção da <span class="x">narrativa pessoal</span></h1>
+    <p class="cover-author" data-step>por @oyurygarcia</p>
+  </div>
+</section>
+
+<!-- ══ 25 · POR QUE IMPORTA (P2) ══ -->
+<section class="slide" data-title="Por que importa (pessoal)">
+  <div class="inner">
+    <div class="tag">Por que esse módulo é importante?</div>
+    <div class="divider"></div>
+    <div class="flow">
+      <p data-step>A narrativa que se constrói sobre a sua pessoa é a narrativa que te capitaliza ou descapitaliza.</p>
+      <p data-step>É a maneira como as pessoas te percebem</p>
+      <p class="key" data-step>E a maneira como as pessoas te percebem é o que vai fazer <span class="x">a diferença.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 26 · NARRATIVA PESSOAL ══ -->
+<section class="slide alt" data-title="Construção da narrativa pessoal">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal</div>
+    <div class="divider"></div>
+    <div class="flow">
+      <p class="key" data-step>Você já tem uma narrativa, <span class="x">quer queira ou não.</span></p>
+      <p data-step>A sua narrativa nada mais é do que como as pessoas o veem dentro da empresa</p>
+      <p data-step>Não se trata exatamente de "ser" ou "não ser" como as pessoas te percebem, mas de como você é percebido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 27 · EXERCÍCIO ══ -->
+<section class="slide" data-title="Exercício">
+  <div class="inner">
+    <div class="tag">Vamos fazer um exercício</div>
+    <div class="divider"></div>
+    <h2>Imagina que eu vou entrevistar várias pessoas da sua empresa perguntando sobre você, <span class="x">o que cada um deles me falaria?</span></h2>
+    <div class="n-grid mt-l">
+      <div class="n-card" data-step><span class="n">01</span><span class="t">Seu líder</span></div>
+      <div class="n-card" data-step><span class="n">02</span><span class="t">Seus pares</span></div>
+      <div class="n-card" data-step><span class="n">03</span><span class="t">Seus subordinados</span></div>
+      <div class="n-card" data-step><span class="n">04</span><span class="t">Seus principais stakeholders</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 28 · E AGORA ══ -->
+<section class="slide alt" data-title="Identidade estratégica">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal</div>
+    <div class="divider"></div>
+    <h2>E agora, <span class="x">o que fazer?</span></h2>
+    <div class="flow mt-l">
+      <p class="key" data-step>Escolha a identidade estratégica que quer assumir dentro da organização.</p>
+      <p data-step>Mas antes vamos olhar a lista de competências chave</p>
+    </div>
+  </div>
+</section>
+
+<!-- corte sugerido -->
+
+<!-- ══ 29 · COMPETÊNCIAS CHAVE ══ -->
+<section class="slide" data-title="Competências chave">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal</div>
+    <h2 class="sm"><span class="x">Competências</span> chave</h2>
+    <div class="c-grid mt">
+      <div class="q-card" data-step><div class="q-title">Visão Estratégica</div><div class="q-desc">Capacidade de enxergar o contexto amplo, antecipar movimentos e tomar decisões orientadas ao longo prazo.</div></div>
+      <div class="q-card" data-step><div class="q-title">Capacidade de Execução</div><div class="q-desc">Habilidade de transformar estratégia em resultados consistentes com disciplina e padrão elevado.</div></div>
+      <div class="q-card" data-step><div class="q-title">Influência Política</div><div class="q-desc">Competência de mover decisões, construir alianças e impactar rumos mesmo sem autoridade formal direta.</div></div>
+      <div class="q-card" data-step><div class="q-title">Comunicação de Impacto</div><div class="q-desc">Capacidade de traduzir ações e resultados em mensagens claras que moldam percepção e direcionam decisões.</div></div>
+      <div class="q-card" data-step><div class="q-title">Confiabilidade</div><div class="q-desc">Ser percebido como alguém previsível, consistente e seguro em ambientes de pressão e responsabilidade.</div></div>
+      <div class="q-card" data-step><div class="q-title">Liderança</div><div class="q-desc">Capacidade de mobilizar pessoas, gerar alinhamento e inspirar direção em torno de objetivos comuns.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 30 · ARQUÉTIPOS (1) ══ -->
+<section class="slide alt" data-title="Arquétipos 1">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal</div>
+    <p class="lead" data-step>Partindo do pressuposto que um Líder Estratégico tem que ser minimamente bom em cada uma delas, como você gostaria de se destacar e ser reconhecido? Abaixo alguns arquétipos:</p>
+    <div class="a-grid a2 mt">
+      <div class="q-card" data-step><div class="q-title">Arquiteto estratégico</div><div class="arch-dom">Excelência dominante em: Visão Estratégica • Influência Política • Comunicação de Impacto</div><div class="q-desc">Enxerga antes dos outros, articula com clareza e move decisões complexas. É lembrado pela capacidade de conectar contexto, direção e narrativa. Influencia rumo, não apenas execução.</div></div>
+      <div class="q-card" data-step><div class="q-title">Executor institucional</div><div class="arch-dom">Excelência dominante em: Capacidade de Execução • Confiabilidade • Liderança</div><div class="q-desc">Entrega consistentemente em alto nível e sustenta padrão sob pressão. Mobiliza pessoas com clareza e disciplina. É percebido como base sólida para decisões estratégicas.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 31 · ARQUÉTIPOS (2) ══ -->
+<section class="slide" data-title="Arquétipos 2">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal · arquétipos</div>
+    <div class="divider"></div>
+    <div class="a-grid a3">
+      <div class="q-card" data-step><div class="q-title">Amplificador de impacto</div><div class="arch-dom">Excelência dominante em: Comunicação de Impacto • Capacidade de Execução • Influência Política</div><div class="q-desc">Entrega resultado e enquadra estrategicamente seu valor. Conecta entregas às prioridades do negócio. Transforma performance em visibilidade e avanço político.</div></div>
+      <div class="q-card" data-step><div class="q-title">Formador de opinião</div><div class="arch-dom">Excelência dominante em: Liderança • Influência Política • Confiabilidade</div><div class="q-desc">É referência informal nas discussões estratégicas. Sua visão molda decisões e sua postura gera alinhamento. Influencia com legitimidade e credibilidade duradoura.</div></div>
+      <div class="q-card" data-step><div class="q-title">Orquestrador sistêmico</div><div class="arch-dom">Excelência dominante em: Visão Estratégica • Liderança • Influência Política</div><div class="q-desc">Conecta áreas, alinha interesses e reduz fricções organizacionais. Move o sistema ao integrar pessoas e agendas distintas. É o articulador de convergência em ambientes complexos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 32 · MONTAR O PLANO ══ -->
+<section class="slide alt" data-title="Montar o plano">
+  <div class="inner">
+    <div class="tag">Construção da narrativa pessoal</div>
+    <div class="divider"></div>
+    <h2>Agora precisamos montar o plano para você construir <span class="x">a narrativa que deseja!</span></h2>
+  </div>
+</section>
+
+<!-- ══ 33 · TAREFA 1 ══ -->
+<section class="slide dark" data-title="Tarefa 1">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa 1</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Escreva sobre a percepção que cada uma das pessoas abaixo tem sobre você. 01 parágrafo para cada pessoa:</div>
+    <div class="pills mt">
+      <span class="pill" data-step>Você mesmo</span><span class="pill" data-step>seu gestor imediato</span><span class="pill" data-step>pares</span><span class="pill" data-step>liderados</span><span class="pill" data-step>RH</span><span class="pill" data-step>principais stakeholders</span>
+    </div>
+    <p class="sub mt" data-step>Agora adicione a nota que cada uma dessas pessoas daria para você nas competências chave</p>
+  </div>
+</section>
+
+<!-- ══ 34 · TAREFA 2 ══ -->
+<section class="slide dark" data-title="Tarefa 2">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa 2</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Escolha o arquétipo que deseja assumir e porquê</div>
+  </div>
+</section>
+
+<!-- ══ 35 · TAREFA 3 ══ -->
+<section class="slide dark" data-title="Tarefa 3">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa 3</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Monte o plano! Que ações exatamente você deve fazer agora para começar a virar esse jogo?</div>
+    <p class="sub mt" data-step>Dica de ouro: utilize todo o repertório já conquistado ao longo da mentoria!</p>
+  </div>
+</section>
+
+<div id="brand">@oyurygarcia</div>
+<div id="nav">
+  <button class="nav-btn" id="prev" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <span id="counter">01 / 35</span>
+  <button class="nav-btn" id="next" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const steps=slides.map(s=>[...s.querySelectorAll('[data-step]')]);
+const counter=document.getElementById('counter');
+let cur=0;
+const pad=n=>String(n).padStart(2,'0');
+function show(i,allOn){
+  slides[cur].classList.remove('active');
+  cur=i;
+  steps[cur].forEach(el=>el.classList.toggle('on',!!allOn));
+  slides[cur].classList.add('active');
+  counter.textContent=pad(cur+1)+' / '+pad(slides.length);
+  history.replaceState(null,'','#'+(cur+1));
+}
+function next(){
+  const n=steps[cur].find(e=>!e.classList.contains('on'));
+  if(n){n.classList.add('on');}
+  else if(cur<slides.length-1){show(cur+1,false);return;}
+}
+function prev(){
+  const on=steps[cur].filter(e=>e.classList.contains('on'));
+  if(on.length){on[on.length-1].classList.remove('on');}
+  else if(cur>0){show(cur-1,true);}
+}
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();next();});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();prev();});
+document.addEventListener('click',next);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+});
+const start=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),slides.length)-1;
+slides[0].classList.add('active');
+show(start,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 4 · Análise de cenário político · Liderium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<!--
+  Módulo 4 · Análise de cenário político (Mentoria Liderium)
+  Fonte do conteúdo: "Meu Método" (Google Slides), bloco "Análise de cenário político", palavra por palavra (só correções óbvias de digitação/gramática, listadas no resumo).
+  Telas de moldura (não estão no Método): capa e "De onde viemos" (recap do Módulo 3, frases do Yury).
+  Identidade: escritorio/marca/IDENTIDADE-VISUAL.md (tokens do §7).
+  Uso: clique (ou → / espaço) revela o próximo item; ← desfaz o último item; sem itens, troca de tela.
+  Para dividir em aulas: cada tela é um <section class="slide">; cortar entre as telas marcadas "corte sugerido".
+-->
+<style>
+:root{
+  --navy:#0d1f35; --navy-d:#091520; --navy-l:#132b45;
+  --card:rgba(19,43,69,.66); --line:rgba(74,179,232,.2);
+  --blue:#4ab3e8; --hl:#1162cf;
+  --green:#25d366;
+  --text:#e4eaf0; --text-m:#a3b3c4; --text-d:#7d92a8; --white:#fff;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--navy);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+
+/* ── telas ── */
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:72px 8vw 110px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s ease .28s,visibility 0s}
+.slide.alt{background:var(--navy-l)}
+.slide.dark{background:var(--navy-d)}
+.inner{max-width:1080px;width:100%}
+
+/* ── fade no clique ── */
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+[data-step].on{opacity:1;transform:none}
+
+/* ── tipografia ── */
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.divider{width:50px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),rgba(74,179,232,0));margin:0 0 30px}
+h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;line-height:1.08;letter-spacing:-.015em;color:var(--white)}
+h2{font-size:clamp(30px,3.4vw,50px);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--white);max-width:980px}
+h2.sm{font-size:clamp(26px,2.6vw,38px)}
+.x{color:var(--blue)}
+.lead{font-size:clamp(19px,1.75vw,25px);font-weight:300;line-height:1.6;color:var(--text);max-width:900px}
+.sub{font-size:clamp(17px,1.4vw,21px);font-weight:300;line-height:1.6;color:var(--text-m);max-width:860px}
+.mt-s{margin-top:16px}.mt{margin-top:30px}.mt-l{margin-top:44px}
+
+/* ── capa ── */
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 20px;border-radius:var(--r-pill);margin-bottom:38px}
+.cover-sub{margin-top:26px;font-size:clamp(19px,1.8vw,25px);font-weight:300;color:var(--text-m)}
+.cover-author{margin-top:56px;font-size:17px;font-weight:600;color:var(--text-m)}
+.cover-line{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+
+/* ── lista ── */
+.list{list-style:none;display:flex;flex-direction:column;gap:20px;max-width:940px}
+.list li{display:flex;gap:18px;align-items:flex-start;font-size:clamp(18px,1.65vw,24px);font-weight:300;line-height:1.5;color:var(--text)}
+.list li::before{content:"✦";color:var(--blue);font-size:.8em;margin-top:.3em;flex-shrink:0}
+.list li strong{font-weight:600;color:var(--white)}
+
+/* ── texto em sequência (por que importa) ── */
+.flow{display:flex;flex-direction:column;gap:18px;max-width:960px}
+.flow p{font-size:clamp(18px,1.6vw,23px);font-weight:300;line-height:1.55;color:var(--text)}
+.flow p.turn{font-weight:600;color:var(--white)}
+.flow p.key{font-size:clamp(21px,2vw,29px);font-weight:700;color:var(--white);padding:22px 28px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r-lg);background:var(--card)}
+
+/* ── equação (ponte) ── */
+.eq{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;max-width:1000px}
+.eq-term{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 18px;text-align:center}
+.eq-term b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--white)}
+.eq-term span{display:block;margin-top:8px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.eq-term.main b{color:var(--blue)}
+.eq-term.focus{border-color:rgba(74,179,232,.55)}
+.eq-op{align-self:center;font-size:28px;font-weight:300;color:var(--blue)}
+
+/* ── 4 perguntas ── */
+.q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px}
+.q-num{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin-bottom:12px}
+.q-title{font-size:clamp(19px,1.7vw,24px);font-weight:700;color:var(--white);line-height:1.25}
+.q-desc{margin-top:10px;font-size:clamp(14px,1.15vw,16px);font-weight:300;color:var(--text-m);line-height:1.5}
+.formula{margin-top:30px;max-width:1080px;padding:24px 30px;border-radius:var(--r-lg);border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.06);font-size:clamp(19px,1.8vw,26px);font-weight:600;line-height:1.45;color:var(--white)}
+.formula em{font-style:normal;color:var(--green)}
+
+/* ── comparação ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;max-width:1080px}
+.cmp-head{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:0 6px 10px}
+.cmp-head.weak{color:var(--text-d)}
+.cmp-head.strong{color:var(--blue)}
+.cmp-row{display:contents}
+.cell{padding:9px 16px;border-radius:var(--r-sm);font-size:clamp(14px,1.2vw,18px);font-weight:300;line-height:1.45}
+.cell.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18);color:var(--text-m)}
+.cell.strong{background:var(--card);border:1px solid var(--line);color:var(--text)}
+
+/* ── exemplos ── */
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1120px}
+.ex{border-radius:var(--r-lg);padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.ex.weak{background:rgba(9,21,32,.55);border:1px solid rgba(125,146,168,.18)}
+.ex.strong{background:var(--card);border:1px solid rgba(74,179,232,.4)}
+.ex-label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ex.weak .ex-label{color:var(--text-d)}
+.ex.strong .ex-label{color:var(--blue)}
+.quote{font-size:clamp(15px,1.3vw,19px);font-weight:300;line-height:1.55}
+.ex.weak .quote{color:var(--text-m)}
+.ex.strong .quote{color:var(--text)}
+.why{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.why div{font-size:clamp(14px,1.15vw,16px);font-weight:400;line-height:1.45}
+.ex.weak .why div{color:var(--text-d)}
+.ex.strong .why div{color:var(--text-m)}
+.why b{font-weight:600}
+.ex.strong .why b{color:var(--blue)}
+.domain{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:var(--blue);padding:4px 12px;border-radius:var(--r-pill);vertical-align:middle}
+
+/* ── cartões numerados ── */
+.n-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:960px}
+.n-card{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px}
+.n-card .n{font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.n-card .t{font-size:clamp(18px,1.6vw,23px);font-weight:600;color:var(--white);line-height:1.3}
+.note{margin-top:34px;font-size:clamp(16px,1.35vw,20px);font-weight:300;font-style:italic;color:var(--text-m)}
+
+/* ── tarefa ── */
+.task-box{max-width:960px;padding:28px 32px;border-radius:var(--r-lg);border:1px solid var(--line);border-left:3px solid var(--green);background:var(--card);font-size:clamp(21px,2vw,29px);font-weight:700;line-height:1.35;color:var(--white)}
+.check{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:960px}
+.check li{display:flex;gap:16px;align-items:baseline;font-size:clamp(17px,1.5vw,22px);font-weight:300;color:var(--text);line-height:1.45}
+.check li .box{width:20px;height:20px;border:2px solid var(--blue);border-radius:5px;flex-shrink:0;transform:translateY(3px)}
+.check li b{font-weight:700;color:var(--white)}
+.check li span.d{color:var(--text-m)}
+
+/* ── moldura fixa ── */
+#brand{position:fixed;left:36px;bottom:30px;font-size:14px;font-weight:600;color:var(--text-d);z-index:20;pointer-events:none}
+#nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;z-index:20}
+.nav-btn{width:44px;height:44px;border-radius:50%;background:var(--navy-d);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn svg{width:16px;height:16px}
+#counter{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--text-d);min-width:64px;text-align:center}
+
+@media (max-width:900px){
+  .q-grid{grid-template-columns:1fr 1fr}
+  .cmp,.ex-grid,.n-grid{grid-template-columns:1fr}
+  .slide{padding:56px 6vw 110px;overflow-y:auto}
+}
+/* ── extras do Módulo 4 (só tokens do :root) ── */
+.list.tight{gap:14px}
+.inner.wide{max-width:1200px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tri-col{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.tri-name{font-size:clamp(22px,2vw,28px);font-weight:700;color:var(--blue)}
+.tri-item{font-size:clamp(16px,1.45vw,21px);font-weight:300;line-height:1.55;color:var(--text)}
+.tri-item b{font-weight:600;color:var(--white)}
+.pairs{display:flex;flex-direction:column;gap:18px;max-width:1040px}
+.pair{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 28px}
+.pair-l{font-size:clamp(19px,1.7vw,24px);font-weight:700;color:var(--blue);line-height:1.25}
+.pair p{font-size:clamp(17px,1.45vw,21px);font-weight:300;line-height:1.55;color:var(--text)}
+.ex .quote b{font-weight:700}
+/* ── tríade em triângulo (tela 9) ── */
+.triad{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center;max-width:1200px}
+.tri-shape{position:relative;width:400px;height:360px}
+.tri-shape svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tri-shape polygon{fill:rgba(19,43,69,.66);stroke:rgba(74,179,232,.45);stroke-width:1.5}
+.tv{position:absolute;transform:translate(-50%,-50%);font-size:22px;font-weight:700;color:var(--text-d);background:var(--navy);border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 20px;white-space:nowrap;transition:color .4s,border-color .4s}
+.tv.t{left:50%;top:6%}.tv.a{left:6%;top:94%}.tv.s{left:94%;top:94%}
+.triad:has(.d-s.on) .tv.s,.triad:has(.d-a.on) .tv.a,.triad:has(.d-t.on) .tv.t{color:var(--blue);border-color:rgba(74,179,232,.6)}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.def .tri-name{font-size:clamp(20px,1.7vw,24px)}
+.def .tri-item{font-size:clamp(15px,1.2vw,18px)}
+/* ── lembrete da tríade no canto (telas 10 em diante) ── */
+.tri-mini{position:absolute;top:30px;right:40px;width:170px;height:150px;pointer-events:none;opacity:.85}
+.tri-mini svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tri-mini polygon{fill:none;stroke:rgba(74,179,232,.4);stroke-width:1.2}
+.tri-mini span{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--navy);padding:2px 6px;border-radius:4px;white-space:nowrap}
+.slide.alt .tri-mini span{background:var(--navy-l)}.slide.dark .tri-mini span{background:var(--navy-d)}
+.tri-mini .t{left:50%;top:8%}.tri-mini .a{left:4%;top:92%}.tri-mini .s{left:96%;top:92%}
+/* ── 4 cartões do diagnóstico ── */
+.pairs.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1120px}
+.pairs.g2 .pair{grid-template-columns:1fr;gap:10px;padding:22px 26px;align-content:start}
+.pairs.g2 .pair p{font-size:clamp(16px,1.3vw,19px)}
+@media (max-width:900px){.tri,.pair,.triad,.pairs.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══ 01 · CAPA ══ -->
+<section class="slide dark" data-title="Capa">
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="badge">Módulo 4</div>
+    <h1>Análise de <span class="x">cenário político</span></h1>
+    <p class="cover-author" data-step>por @oyurygarcia</p>
+  </div>
+</section>
+
+<!-- ══ 02 · DE ONDE VIEMOS (moldura: recap do Módulo 3, frases do Yury) ══ -->
+<section class="slide" data-title="De onde viemos">
+  <div class="inner">
+    <div class="tag">De onde viemos</div>
+    <div class="divider"></div>
+    <h2>No Módulo 3 você aprendeu <span class="x">como se expressar estrategicamente</span></h2>
+    <p class="lead mt-l" data-step>Neste módulo: como ler forças em movimento.</p>
+  </div>
+</section>
+
+<!-- ══ 03 · POR QUE IMPORTA ══ -->
+<section class="slide" data-title="Por que importa">
+  <div class="inner">
+    <div class="tag">Por que esse módulo é importante?</div>
+    <div class="divider"></div>
+    <div class="flow">
+      <p data-step>Organizações são organismos vivos.</p>
+      <p data-step>Decisões não acontecem apenas por lógica técnica, mas por forças invisíveis em movimento.</p>
+      <p class="turn" data-step>Quem não lê o cenário reage aos movimentos quando eles acontecem. Quem lê os antecipa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 · OBJETIVO DO MÓDULO ══ -->
+<section class="slide alt" data-title="Objetivo do módulo">
+  <div class="inner">
+    <div class="tag">Qual o objetivo do módulo?</div>
+    <div class="divider"></div>
+    <p class="lead" data-step>Desenvolver a capacidade de ler <span class="x">forças políticas em movimento</span> para antecipar riscos, identificar oportunidades e ajustar posicionamento com intencionalidade.</p>
+    <div class="formula" data-step>Analisar cenário é <em>agir antes que o cenário aja sobre você.</em></div>
+  </div>
+</section>
+
+<!-- ══ 05 · O QUE É CENÁRIO POLÍTICO ══ -->
+<section class="slide" data-title="O que é cenário político">
+  <div class="inner">
+    <div class="tag">O que é cenário político?</div>
+    <div class="divider"></div>
+    <h2 class="sm" data-step>É o conjunto de interesses, forças, alianças, tensões, narrativas, movimentos em curso que definem movimentos futuros dentro da organização</h2>
+  </div>
+</section>
+
+<!-- ══ 06 · LEMBRA QUANDO ══ -->
+<section class="slide alt" data-title="Lembra quando">
+  <div class="inner">
+    <div class="tag">O que é cenário político?</div>
+    <div class="divider"></div>
+    <ul class="list tight">
+      <li data-step>Lembra quando a sua área mudou de diretoria?</li>
+      <li data-step>Ou quando anunciaram o layoff?</li>
+      <li data-step>E quando anunciaram os promovidos do ano?</li>
+      <li data-step>Ou até mesmo o desligamento de um gerente/diretor que aparentemente todo mundo gostava?</li>
+      <li data-step>Ou a redistribuição de tarefas entre os membros do time na sua área ou na área ao lado?</li>
+      <li data-step>Ou quando alguém foi excessivamente pressionado em uma reunião?</li>
+      <li data-step>E até mesmo aquelas menções honrosas para fulano ou ciclano na reunião com todos os colaboradores?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ 07 · EXEMPLOS MAIS PRÓXIMOS ══ -->
+<section class="slide" data-title="Exemplos mais próximos">
+  <div class="inner">
+    <div class="tag">Quer exemplos mais próximos de você?</div>
+    <div class="divider"></div>
+    <ul class="list">
+      <li data-step>Quando você recebe um feedback do RH porque o colaborador da sua equipe que tem problemas de comportamento se antecipou e o procurou primeiro.</li>
+      <li data-step>Quando você entrega um ótimo resultado no ano e pergunta para o seu chefe se vai ser indicado para a promoção e ele te dá uma resposta vaga do tipo "vamos ver" ou "talvez seja melhor nos prepararmos mais para o próximo ciclo"</li>
+      <li data-step>Quando você tem dificuldade em avançar em um determinado projeto por causa de um stakeholder que não colabora, e antes mesmo de você escalar, seu chefe te chama pra te dar um feedback que você precisa ser mais compreensivo e colaborativo com outras áreas…</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ 08 · ANÁLISE DE CENÁRIO ══ -->
+<section class="slide alt" data-title="Análise de cenário">
+  <div class="inner">
+    <div class="tag">Análise de cenário</div>
+    <div class="divider"></div>
+    <h2 data-step>Quando você faz análise de cenário e se posiciona frente a ela você <span class="x">deixa de reagir</span> ao jogo político.</h2>
+    <div class="flow mt">
+      <p class="turn" data-step>Você passa a escrever o jogo político…</p>
+      <p class="key" data-step>e isso muda tudo!</p>
+    </div>
+  </div>
+</section>
+
+<!-- corte sugerido -->
+
+<!-- ══ 09 · TRÍADE ══ -->
+<section class="slide" data-title="Tríade do cenário político">
+  <div class="inner wide">
+    <div class="tag">Tríade do cenário político</div>
+    <div class="divider"></div>
+    <div class="triad mt-s">
+      <div class="tri-shape">
+        <svg viewBox="0 0 400 360" preserveAspectRatio="none"><polygon points="200,22 24,338 376,338"/></svg>
+        <div class="tv t">Timing</div>
+        <div class="tv a">Atores</div>
+        <div class="tv s">Sistemas</div>
+      </div>
+      <div class="defs">
+        <div class="def d-s" data-step>
+          <div class="tri-name">Sistemas</div>
+          <div class="tri-item"><b>Contexto amplo</b> (tensão entre áreas, momento do negócio, dinâmicas estabelecidas)</div>
+          <div class="tri-item"><b>Narrativa dominante</b> (prioridades alinhadas, momento da empresa, aquilo que se fala abertamente)</div>
+        </div>
+        <div class="def d-a" data-step>
+          <div class="tri-name">Atores</div>
+          <div class="tri-item"><b>Dinâmica formal</b> (organograma, estrutura organizacional, quem responde pra quem, quem é responsável pelo quê, dinâmicas de poder estabelecidas)</div>
+          <div class="tri-item"><b>Dinâmica oculta</b> (situações de poder informal [para além do cargo] dinâmicas de influência, alianças, dependências, atritos, interesses ocultos)</div>
+        </div>
+        <div class="def d-t" data-step>
+          <div class="tri-name">Timing</div>
+          <div class="tri-item">Transições, mudanças, janelas de oportunidade, janelas de risco</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 · SEU PAPEL ══ -->
+<section class="slide alt" data-title="Seu papel">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="inner">
+    <div class="tag">E qual o seu papel?</div>
+    <div class="divider"></div>
+    <ul class="list tight">
+      <li data-step>Dialogar com a tríade</li>
+      <li data-step>Perceber os movimentos</li>
+      <li data-step>Interpretar os acontecimentos</li>
+      <li data-step>Montar o quebra cabeça daquilo que não é dito, daquilo que não é público</li>
+    </ul>
+    <div class="flow mt">
+      <p class="key" data-step>Pois aquilo que é dito é cenário presente. Aquilo que não é dito é <span class="x">cenário futuro.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11 · COMO FAZER ══ -->
+<section class="slide" data-title="Como fazer">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="inner">
+    <div class="tag">E como fazer isso?</div>
+    <div class="divider"></div>
+    <div class="ex-grid">
+      <div class="ex strong" data-step>
+        <div class="ex-label">Visível</div>
+        <div class="quote"><b class="x">Perceber o que é visível aos olhos:</b> tensões e desentendimentos, alianças abertas, pressão em determinada área ou pessoa, interesses pessoais</div>
+      </div>
+      <div class="ex strong" data-step>
+        <div class="ex-label">Invisível</div>
+        <div class="quote"><b class="x">Ouvir o que é invisível aos olhos:</b> happy hours, cafezinhos, 1:1s… quais as novidades? O que está rolando? (lembra da pirâmide de relacionamentos? Use-a com intencionalidade)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- corte sugerido -->
+
+<!-- ══ 12 · DIAGNOSTIQUE ══ -->
+<section class="slide alt" data-title="Diagnostique">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="inner">
+    <div class="tag">Depois da leitura inicial, diagnostique:</div>
+    <div class="divider"></div>
+    <div class="n-grid">
+      <div class="n-card" data-step><span class="n">1</span><span class="t">Tensões: onde o cenário pode mudar?</span></div>
+      <div class="n-card" data-step><span class="n">2</span><span class="t">Fragilidades: onde poder pode ser redistribuído?</span></div>
+      <div class="n-card" data-step><span class="n">3</span><span class="t">Desdobramentos possíveis</span></div>
+      <div class="n-card" data-step><span class="n">4</span><span class="t">Oportunidades: onde há vácuo?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 13 · TENSÕES, FRAGILIDADES, DESDOBRAMENTOS E OPORTUNIDADES ══ -->
+<section class="slide" data-title="Tensões, fragilidades, desdobramentos e oportunidades">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="inner wide">
+    <div class="tag">Tensões, fragilidades, oportunidades e vazios</div>
+    <div class="divider"></div>
+    <div class="pairs g2">
+      <div class="pair" data-step><div class="pair-l">Tensões</div><p>Tenha em vista tensões específicas. Pode ser entre áreas ou pessoas. Tensões são naturais e acontecem praticamente todo o tempo, você estar atento aos pontos de tensão te ajuda a antecipar rupturas e avaliação de caminhos.</p></div>
+      <div class="pair" data-step><div class="pair-l">Fragilidades</div><p>Enquanto as tensões tratam potenciais conflitos, as fragilidades levam em consideração à dinâmica de poder. Quais são as fragilidades das áreas tensionadas? Como isso afeta a dinâmica?</p></div>
+      <div class="pair" data-step><div class="pair-l">Desdobramentos possíveis</div><p>A partir das tensões e fragilidades, quais são os desdobramentos possíveis e prováveis? Como cada um deles te impacta?</p></div>
+      <div class="pair" data-step><div class="pair-l">Oportunidades</div><p>E agora, a partir dos cenários desenhados, como você pode estar mais bem posicionado para cada um dos cenários prováveis?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 14 · TAREFA 1 ══ -->
+<section class="slide dark" data-title="Tarefa 1">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa 1</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Escreva a tríade do cenário político em 05 parágrafos:</div>
+    <ul class="check mt">
+      <li data-step><span class="box"></span><span><b>Sistemas</b> <span class="d">- 01 parágrafo para contexto amplo + 01 parágrafo para narrativa dominante</span></span></li>
+      <li data-step><span class="box"></span><span><b>Atores</b> <span class="d">- Pegue o organograma já desenhado e adicione um parágrafo aprofundando a dinâmica formal. Escreva 01 parágrafo sobre a dinâmica oculta</span></span></li>
+      <li data-step><span class="box"></span><span><b>Timing</b> <span class="d">- Escreva 01 parágrafo sobre timing. Leve em consideração todos os elementos do timing.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ 15 · TAREFA 2 ══ -->
+<section class="slide dark" data-title="Tarefa 2">
+  <div class="tri-mini" aria-hidden="true"><svg viewBox="0 0 170 150" preserveAspectRatio="none"><polygon points="85,12 7,138 163,138"/></svg><span class="t">Timing</span><span class="a">Atores</span><span class="s">Sistemas</span></div>
+  <div class="cover-line"></div>
+  <div class="inner">
+    <div class="tag">Tarefa 2</div>
+    <div class="divider"></div>
+    <div class="task-box" data-step>Faça um diagnóstico a partir da tarefa 1 com base na metodologia. Escreva tensões, fragilidades, desdobramentos e oportunidades</div>
+    <ul class="check mt">
+      <li data-step><span class="box"></span><b>Tensões</b></li>
+      <li data-step><span class="box"></span><b>Fragilidades</b></li>
+      <li data-step><span class="box"></span><b>Desdobramentos</b></li>
+      <li data-step><span class="box"></span><b>Oportunidades</b></li>
+    </ul>
+  </div>
+</section>
+
+<div id="brand">@oyurygarcia</div>
+<div id="nav">
+  <button class="nav-btn" id="prev" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <span id="counter">01 / 16</span>
+  <button class="nav-btn" id="next" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const steps=slides.map(s=>[...s.querySelectorAll('[data-step]')]);
+const counter=document.getElementById('counter');
+let cur=0;
+const pad=n=>String(n).padStart(2,'0');
+function show(i,allOn){
+  slides[cur].classList.remove('active');
+  cur=i;
+  steps[cur].forEach(el=>el.classList.toggle('on',!!allOn));
+  slides[cur].classList.add('active');
+  counter.textContent=pad(cur+1)+' / '+pad(slides.length);
+  history.replaceState(null,'','#'+(cur+1));
+}
+function next(){
+  const n=steps[cur].find(e=>!e.classList.contains('on'));
+  if(n){n.classList.add('on');}
+  else if(cur<slides.length-1){show(cur+1,false);return;}
+}
+function prev(){
+  const on=steps[cur].filter(e=>e.classList.contains('on'));
+  if(on.length){on[on.length-1].classList.remove('on');}
+  else if(cur>0){show(cur-1,true);}
+}
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();next();});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();prev();});
+document.addEventListener('click',next);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+});
+const start=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),slides.length)-1;
+slides[0].classList.add('active');
+show(start,false);
+</script>
+</body>
+</html>
